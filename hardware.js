@@ -39,12 +39,12 @@ function sleep(ms) {
 
 const board = new Board();
 
-let input = "Oi";
+let input = "Esperanca";
 input = input.toUpperCase().split("");
 
 board.on("ready", async () => {
   const led = new Led({
-    pin: 11,
+    pin: 12,
   }); // Pino digital 12
 
   // letterCombination são os valores do array de cada letra
@@ -70,11 +70,12 @@ board.on("ready", async () => {
         }
       }
       console.log(letter);
+      await sleep(2000);
     }
 
     if (letter.match(" ")) {
       led.off();
-      await sleep(2000);
+      await sleep(4000);
       console.log(letter);
     }
   }
